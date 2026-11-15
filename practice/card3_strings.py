@@ -1,17 +1,19 @@
 ##1
-def add(a, b=1):
+def add(a, b=0):
     return a + b
 
 
 print(add(1))
 print(add(1, 0))
+print(add(3,4))
+
 
 
 ##2
 def sum_all(*args):  ##定义时*将参数聚为元组，需要注意的是*arg在普通参数后
     total = sum(args)
     return total
-    print(type(args))
+
 
 
 a = (1, 2, 3)

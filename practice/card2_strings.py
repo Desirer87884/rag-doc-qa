@@ -40,6 +40,7 @@ def sort_nums(nums):
                 mid = nums[j]
                 nums[j] = nums[j + 1]
                 nums[j + 1] = mid
+                print("第", i, "轮 换了一次 →", nums)
     return nums
 
 
@@ -47,11 +48,11 @@ print(sort_nums(nums1))
 
 ##3
 text = {"apple": 3, "banana": 1, "orange": 2}
-for k in text:
-    print(text.get(k, 0))
-print(text.get("grape", 0))
-print(text.setdefault("grape", 0))
 
+print(text.get("grape", 0))
+print(text)
+print(text.setdefault("grape", 0))
+print(text)
 ##4
 text1 = [{"n": "a", "v": 3}, {"n": "b", "v": 1}, {"n": "c", "v": 2}]
 print(sorted(text1, key=lambda x: -x["v"]))
