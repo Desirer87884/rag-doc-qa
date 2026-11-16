@@ -1,9 +1,5 @@
 ##1
-def checkinformation(f: str):
-    num = 0
-    for line in f:
-        num += 1
-    print(len(f))
+
 
 
 with open("practice/data/sample.txt", "r", encoding="utf-8") as f:
