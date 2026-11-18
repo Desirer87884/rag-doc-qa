@@ -1,2 +1,11 @@
 {
+  // 这个文件是给我（张坚炜）的 rag-doc-qa 仓库用的，改完要 Reload Window 才生效
+  "python.defaultInterpreterPath": "D:\\anaconda\\python.exe",
+  // 点右上角三角形运行时，cd 到脚本所在目录（practice\），
+  // 这样才能 open("data/sample.txt") 这种相对路径直接跑通
+  "python.terminal.executeInFileDir": true,
+  // 让 Pylance 认得仓库根目录下的包
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+  // 保存即格式化（你原来在用户设置里开了全局的，这里保持仓库内一致）
+  "editor.formatOnSave": false
 }

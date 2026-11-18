@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: 当前文件（anaconda 3.13）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "python": "D:\\anaconda\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    {
+      "name": "Python: 当前文件（ragqna 环境 3.11）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "python": "D:\\anaconda\\envs\\ragqna\\python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  ]
+}

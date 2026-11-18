@@ -14,8 +14,8 @@ c1 = make_counter()
 c2 = make_counter()
 
 
-##print(c1(), c1(), c1())  # 期望 1 2 3
-##print(c2())  # 期望 1   ← 不是 4
+print(c1(), c1(), c1())  # 期望 1 2 3
+print(c2())  # 期望 1   ← 不是 4
 ##4-2
 def make_adder(n: int):
     total = 0
