@@ -1,0 +1,2 @@
+## fastapi为什么会自动生成文档
+fastapi使用定义API的OpenAPI标准将所有API转化为模式，而这种模式通过Swagger UI渲染后得到的交互式文档
