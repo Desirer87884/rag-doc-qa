@@ -1,10 +1,10 @@
 import requests
 
 r = requests.get(
-    "https://httpbin.org/status/500",
+    "https://httpbin.org/status/404",
     timeout=10,
 )
-
+# 对照实验：requests.get("https://httpbin.org/status/500", timeout=10)
 print(r.status_code)
 print(r.ok)
 try:
