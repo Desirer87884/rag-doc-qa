@@ -57,7 +57,7 @@ def serach(
 class BookIn(BaseModel):
     title: str = Field(min_length=1, max_length=50)
     author: str = "佚名"
-    year: int = Field(default=2010, ge=1000, le=2026)
+    year: int = Field(default=2008, ge=1000, le=2026)
     # 多传就 422 extra_forbidden
     ##model_config = {"extra": "forbid"}
 
@@ -91,7 +91,7 @@ def get_book(title: str):
     return BOOKS[title]
 
 
-@app.delete("/books/{titke}", status_code=204)
+@app.delete("/books/{title}", status_code=204)
 def delete_book(title: str):
     if title not in BOOKS:
         raise HTTPException(status_code=404, detail=f"{title}不存在，无法删除")

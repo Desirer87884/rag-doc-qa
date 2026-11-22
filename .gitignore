@@ -11,3 +11,5 @@ venv/
 # 编辑器
 .idea/
 *.log
+
+practice/todos.json
