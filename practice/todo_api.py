@@ -1,6 +1,6 @@
 import json
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 
 app = FastAPI(title="待办清单", version="0.0.1")
@@ -85,17 +85,22 @@ def add_todo(todo: todoIn):
     return item
 
 
+class OnePatch(BaseModel):
+    done: bool
+    model_config = ConfigDict(extra="forbid")
+
+
 @app.patch("/todos/{todo_id}")
-def patch_todo(todo_id: int, done: bool):
+def patch_todo(todo_id: int, todo_patch: OnePatch):
     for t in TODOS:
         if t["id"] == todo_id:
-            t["done"] = done
+            t["done"] = todo_patch.done
             save_todos()
             return t
     raise HTTPException(status_code=404, detail=f"没有找到待办清单{todo_id}")
 
 
-@app.delete("/todo/{todo_id}", status_code=204)
+@app.delete("/todos/{todo_id}", status_code=204)
 def delete_todo(todo_id: int):
     for t in TODOS:
         if t["id"] == todo_id:
