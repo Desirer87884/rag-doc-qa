@@ -1,12 +1,34 @@
-# rag-doc-qa
+# 求职文档问答助手（doc-qa）
 
-一个基于 RAG（检索增强生成）的文档问答系统：上传 PDF → 切片 → 向量检索 → LLM 回答，答案附带原文出处。
+上传 PDF / TXT / Markdown，提问后返回答案并标注原文出处（文件名 + 页码 + 片段）；
+文档里没有的内容直接回答「文档中未提及」，不让模型编。
 
-## 状态
-- 2026-11-13：项目启动
+## 功能（已完成打 ✅）
 
-## 技术栈（规划）
-FastAPI · ChromaDB · bge-small-zh-v1.5 · DeepSeek · Streamlit
+- ✅ 文件上传：pdf / txt / md，5 MB 上限，格式不对返 415，超大返 413
+- ⬜ 文档解析：页数、字数、切片数
+- ⬜ 切片与向量化入库
+- ⬜ 检索问答（答案带出处）
+- ⬜ 拒答（相似度过低时不调用模型）
+- ⬜ 多文档隔离问答
+- ⬜ 公网部署
+
+## 技术栈与选型理由
+
+| 层 | 选型 | 为什么不选另一个 |
+| --- | --- | --- |
+| 后端 | FastAPI | 自带 OpenAPI 文档与 Pydantic 校验，代码量最少 |
+| 文档解析 | pypdf | 纯 Python、无外部依赖；pdfplumber 更准但慢 |
+| 切片 | 自写 chunker（500 / overlap 50） | 重叠是为了避免句子被从中间切断 |
+| 向量模型 | bge-small-zh-v1.5 | 512 维、CPU 可跑、离线免费；OpenAI embedding 要钱要联网 |
+| 向量库 | ChromaDB | 自带持久化与元数据过滤，不用起服务；FAISS 要自己管索引 |
+| 生成 | DeepSeek deepseek-chat | 约 1 元 / 百万 token，中文强，OpenAI 兼容 |
+| 前端 | Streamlit | 30 行出界面，把时间留给后端 |
+| 部署 | Render / Railway | 免费额度 + 一条命令 |
 
 ## 本地运行
-待补充
+
+```bash
+pip install fastapi uvicorn python-multipart
+python -m uvicorn main:app --port 8000
+# 打开 http://127.0.0.1:8000/docs
