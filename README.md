@@ -6,7 +6,8 @@
 ## 功能（已完成打 ✅）
 
 - ✅ 文件上传：pdf / txt / md，5 MB 上限，格式不对返 415，超大返 413
-- ⬜ 文档解析：页数、字数、切片数
+- ✅ 文档解析：pdf 取页数与文本字数，txt/md 直接读；加密与损坏文件返回明确原因
+- ❌ 已知限制：扫描件（图片型 PDF）没有文本层，暂不支持，需要 OCR
 - ⬜ 切片与向量化入库
 - ⬜ 检索问答（答案带出处）
 - ⬜ 拒答（相似度过低时不调用模型）
@@ -30,5 +31,6 @@
 
 ```bash
 pip install fastapi uvicorn python-multipart
+pip install pypdf
 python -m uvicorn main:app --port 8000
 # 打开 http://127.0.0.1:8000/docs

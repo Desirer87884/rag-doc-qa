@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, File, UploadFile
 from pathlib import Path
 import uuid
+from parser import praser_file
 
 app = FastAPI(title="文件上传")
 
@@ -48,6 +49,10 @@ async def upload_file(file: UploadFile = File(...)):
 
     doc_id = uuid.uuid4().hex[:8]
     safename = Path(name).name
+    try:
+        info = praser_file(safename, data)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     saved = safe_join(UPLOAD_DIR, f"{doc_id}_{safename}")
     saved.write_bytes(data)
 
@@ -57,6 +62,10 @@ async def upload_file(file: UploadFile = File(...)):
         "ext": ext,
         "bytes": len(data),
         "save": saved.name,
+        "pages": info["pages"],
+        "chars": info["chars"],
+        "has_text": info["has_text"],
+        "preview": info["preview"],
     }
 
 

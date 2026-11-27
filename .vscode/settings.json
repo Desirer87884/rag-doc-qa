@@ -7,5 +7,6 @@
   // 让 Pylance 认得仓库根目录下的包
   "python.analysis.extraPaths": ["${workspaceFolder}"],
   // 保存即格式化（你原来在用户设置里开了全局的，这里保持仓库内一致）
-  "editor.formatOnSave": false
+  "editor.formatOnSave": false,
+  "commentTranslate.multiLineMerge": true
 }
