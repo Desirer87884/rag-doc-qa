@@ -35,7 +35,7 @@ async def upload_file(file: UploadFile = File(...)):
     if ext not in ALLOWED:
         raise HTTPException(
             status_code=415,
-            detail=f"上传的文件类型不支持，允许上传的类型有：/ pdf / txt / md",
+            detail=f"上传的文件类型不支持，只收 pdf / txt / md",
         )
     data = await file.read()
     if len(data) > MAX_BYTES:
@@ -56,7 +56,7 @@ async def upload_file(file: UploadFile = File(...)):
         "filename": safename,
         "ext": ext,
         "bytes": len(data),
-        "save":saved.name
+        "save": saved.name,
     }
 
 

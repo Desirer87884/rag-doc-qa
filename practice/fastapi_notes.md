@@ -17,10 +17,30 @@
 
 ## Request Files(2026-11-23)
 - UploadFile 是流式的，适合大文件；`File(...)`读成bytes会全塞内存。
-- 必须装python-multiparty，否则启动就报错
+- 必须装python-multipart，否则启动就报错
 - 上传函数要async def ，因为读文件是异步的（读文件主要是磁盘I/O在操作，该时刻线程是空闲的，不应该被其占用）
 
 ## Pydantic configDict(2026-11-23)
 - model_config = ConfigDict(extra="forbid")->多传字段直接422
 - extra="ignore"是默认：多传字段被丢掉
-- 还有 str_strip_whitespace\forzen等，先记extra这一族就行
+- 还有 str_strip_whitespace\frozen等，先记extra这一族就行
+
+## UploadFile and File (2026-11-26)
+1. 对于file: UploadFile = File(...)在python的使用
+需要pip install python-multipart，因为对于HTTP来说，上传文件的请求体不能使用application/json的当成JSON对象，它会把请求体编码成multipart/form-data，这个格式通过分隔符切分请求头，然后出现的"filename"会告诉服务端这是一个文件。所以需要multipart解码并构造成文件对象。
+2. file: UploadFile = File(...)并不是设置默认值。File是告诉程序要找到multipart/form-data的文件部分，...是告诉程序这是一个必填项，不填报422，其实完全可以用file: UploadFile，UploadFile已经表明是文件参数，所以File()的作用应该是能传元数据：
+```
+async def upload(
+    file: UploadFile = File(
+        ...,
+        description="要上传的文档，支持 pdf/txt/md",
+        alias="document",          # 表单字段名和参数名不同时用
+    )
+):
+    ...
+```
+FastAPI更推荐把类型和元数据分开，用
+```
+file: Annotated[UploadFile, File(description="要上传的文档")]
+```
+3. 上传函数要async def ，因为读文件是异步的（读文件主要是磁盘I/O在操作，该时刻线程是空闲的，不应该被其占用）await 就是将 后面的I/O操作挂起，让线程去干别的事情，等到I/O完成为止在分配到一个线程继续完成该事情。
